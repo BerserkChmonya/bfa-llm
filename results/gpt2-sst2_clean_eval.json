@@ -1,0 +1,5 @@
+{
+  "config": "gpt2-sst2",
+  "accuracy": 0.9197247706422018,
+  "device": "NVIDIA GeForce RTX 5070"
+}

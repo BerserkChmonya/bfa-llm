@@ -1,0 +1,1449 @@
+{
+  "config": "gpt2-sst2",
+  "seed": 42,
+  "device": "NVIDIA GeForce RTX 5070",
+  "runtime_s": 493.6,
+  "results": [
+    {
+      "iteration": 0,
+      "accuracy": 0.9197247706422018,
+      "param": null,
+      "idx": null
+    },
+    {
+      "iteration": 1,
+      "accuracy": 0.9174311926605505,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613438,
+      "sensitivity": 0.038105737417936325
+    },
+    {
+      "iteration": 2,
+      "accuracy": 0.9151376146788991,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613373,
+      "sensitivity": 0.025478461757302284
+    },
+    {
+      "iteration": 3,
+      "accuracy": 0.9139908256880734,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613359,
+      "sensitivity": 0.003381362184882164
+    },
+    {
+      "iteration": 4,
+      "accuracy": 0.9162844036697247,
+      "param": "transformer.wpe.weight",
+      "idx": 300,
+      "sensitivity": 0.027867039665579796
+    },
+    {
+      "iteration": 5,
+      "accuracy": 0.908256880733945,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 148763,
+      "sensitivity": 0.00810537301003933
+    },
+    {
+      "iteration": 6,
+      "accuracy": 0.9105504587155964,
+      "param": "transformer.wpe.weight",
+      "idx": 674,
+      "sensitivity": 0.020348558202385902
+    },
+    {
+      "iteration": 7,
+      "accuracy": 0.9105504587155964,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 614125,
+      "sensitivity": 0.06529175490140915
+    },
+    {
+      "iteration": 8,
+      "accuracy": 0.9105504587155964,
+      "param": "transformer.wte.weight",
+      "idx": 35872650,
+      "sensitivity": 0.050254937261343
+    },
+    {
+      "iteration": 9,
+      "accuracy": 0.9105504587155964,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 818304,
+      "sensitivity": 0.08173543214797974
+    },
+    {
+      "iteration": 10,
+      "accuracy": 0.9048165137614679,
+      "param": "transformer.wpe.weight",
+      "idx": 674,
+      "sensitivity": 0.06394966691732407
+    },
+    {
+      "iteration": 11,
+      "accuracy": 0.9025229357798165,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 886957,
+      "sensitivity": 0.03329611197113991
+    },
+    {
+      "iteration": 12,
+      "accuracy": 0.908256880733945,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613999,
+      "sensitivity": 0.003606675658375025
+    },
+    {
+      "iteration": 13,
+      "accuracy": 0.9013761467889908,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 613533,
+      "sensitivity": 0.14963367581367493
+    },
+    {
+      "iteration": 14,
+      "accuracy": 0.8899082568807339,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613057,
+      "sensitivity": 0.03871534392237663
+    },
+    {
+      "iteration": 15,
+      "accuracy": 0.8910550458715596,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 612988,
+      "sensitivity": 0.06551278382539749
+    },
+    {
+      "iteration": 16,
+      "accuracy": 0.8887614678899083,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 148463,
+      "sensitivity": 0.09870695322751999
+    },
+    {
+      "iteration": 17,
+      "accuracy": 0.8910550458715596,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 819795,
+      "sensitivity": 0.06738460063934326
+    },
+    {
+      "iteration": 18,
+      "accuracy": 0.8864678899082569,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 614039,
+      "sensitivity": 0.11073610931634903
+    },
+    {
+      "iteration": 19,
+      "accuracy": 0.8830275229357798,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613568,
+      "sensitivity": 0.15452028810977936
+    },
+    {
+      "iteration": 20,
+      "accuracy": 0.8807339449541285,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 818141,
+      "sensitivity": 0.026551378890872
+    },
+    {
+      "iteration": 21,
+      "accuracy": 0.8784403669724771,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 819861,
+      "sensitivity": 0.08141748607158661
+    },
+    {
+      "iteration": 22,
+      "accuracy": 0.8795871559633027,
+      "param": "transformer.h.10.attn.c_attn.weight",
+      "idx": 613211,
+      "sensitivity": 0.04827691614627838
+    },
+    {
+      "iteration": 23,
+      "accuracy": 0.8727064220183486,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 819830,
+      "sensitivity": 0.05471763014793396
+    },
+    {
+      "iteration": 24,
+      "accuracy": 0.8692660550458715,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 613577,
+      "sensitivity": 0.05983172729611397
+    },
+    {
+      "iteration": 25,
+      "accuracy": 0.8727064220183486,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 613269,
+      "sensitivity": 0.03679540008306503
+    },
+    {
+      "iteration": 26,
+      "accuracy": 0.8715596330275229,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 613494,
+      "sensitivity": 0.04160169139504433
+    },
+    {
+      "iteration": 27,
+      "accuracy": 0.8681192660550459,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 612975,
+      "sensitivity": 0.19155068695545197
+    },
+    {
+      "iteration": 28,
+      "accuracy": 0.8692660550458715,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 818687,
+      "sensitivity": 0.06612934917211533
+    },
+    {
+      "iteration": 29,
+      "accuracy": 0.8623853211009175,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 612909,
+      "sensitivity": 0.0836978554725647
+    },
+    {
+      "iteration": 30,
+      "accuracy": 0.856651376146789,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 817632,
+      "sensitivity": 0.07559119910001755
+    },
+    {
+      "iteration": 31,
+      "accuracy": 0.8405963302752294,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613168,
+      "sensitivity": 0.06518558412790298
+    },
+    {
+      "iteration": 32,
+      "accuracy": 0.8256880733944955,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 820038,
+      "sensitivity": 0.11966915428638458
+    },
+    {
+      "iteration": 33,
+      "accuracy": 0.8245412844036697,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 820135,
+      "sensitivity": 0.0465172715485096
+    },
+    {
+      "iteration": 34,
+      "accuracy": 0.8245412844036697,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613889,
+      "sensitivity": 0.07839322090148926
+    },
+    {
+      "iteration": 35,
+      "accuracy": 0.8176605504587156,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 148454,
+      "sensitivity": 0.09003040939569473
+    },
+    {
+      "iteration": 36,
+      "accuracy": 0.819954128440367,
+      "param": "transformer.wpe.weight",
+      "idx": 300,
+      "sensitivity": 0.09872947633266449
+    },
+    {
+      "iteration": 37,
+      "accuracy": 0.8119266055045872,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 147799,
+      "sensitivity": 0.09747259318828583
+    },
+    {
+      "iteration": 38,
+      "accuracy": 0.8073394495412844,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 613219,
+      "sensitivity": 0.0574200376868248
+    },
+    {
+      "iteration": 39,
+      "accuracy": 0.8061926605504587,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 613025,
+      "sensitivity": 0.12041735649108887
+    },
+    {
+      "iteration": 40,
+      "accuracy": 0.801605504587156,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 819167,
+      "sensitivity": 0.04975850135087967
+    },
+    {
+      "iteration": 41,
+      "accuracy": 0.7958715596330275,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613781,
+      "sensitivity": 0.08287043124437332
+    },
+    {
+      "iteration": 42,
+      "accuracy": 0.7889908256880734,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.10504434257745743
+    },
+    {
+      "iteration": 43,
+      "accuracy": 0.7912844036697247,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613625,
+      "sensitivity": 0.06985097378492355
+    },
+    {
+      "iteration": 44,
+      "accuracy": 0.783256880733945,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 197938,
+      "sensitivity": 0.10080328583717346
+    },
+    {
+      "iteration": 45,
+      "accuracy": 0.7717889908256881,
+      "param": "transformer.h.11.mlp.c_proj.weight",
+      "idx": 1237744,
+      "sensitivity": 0.06388475745916367
+    },
+    {
+      "iteration": 46,
+      "accuracy": 0.7717889908256881,
+      "param": "transformer.h.0.mlp.c_fc.weight",
+      "idx": 2291471,
+      "sensitivity": 0.12453754246234894
+    },
+    {
+      "iteration": 47,
+      "accuracy": 0.7694954128440367,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 147698,
+      "sensitivity": 0.043440960347652435
+    },
+    {
+      "iteration": 48,
+      "accuracy": 0.7775229357798165,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613387,
+      "sensitivity": 0.07944611459970474
+    },
+    {
+      "iteration": 49,
+      "accuracy": 0.7660550458715596,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613052,
+      "sensitivity": 0.14152267575263977
+    },
+    {
+      "iteration": 50,
+      "accuracy": 0.7385321100917431,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 198963,
+      "sensitivity": 0.046405043452978134
+    },
+    {
+      "iteration": 51,
+      "accuracy": 0.7327981651376146,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 198552,
+      "sensitivity": 0.05733013153076172
+    },
+    {
+      "iteration": 52,
+      "accuracy": 0.7224770642201835,
+      "param": "transformer.h.11.mlp.c_proj.weight",
+      "idx": 2235376,
+      "sensitivity": 0.04862983897328377
+    },
+    {
+      "iteration": 53,
+      "accuracy": 0.7408256880733946,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.07545611262321472
+    },
+    {
+      "iteration": 54,
+      "accuracy": 0.7385321100917431,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613782,
+      "sensitivity": 0.048586975783109665
+    },
+    {
+      "iteration": 55,
+      "accuracy": 0.7465596330275229,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.19128872454166412
+    },
+    {
+      "iteration": 56,
+      "accuracy": 0.7293577981651376,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.06960789114236832
+    },
+    {
+      "iteration": 57,
+      "accuracy": 0.7201834862385321,
+      "param": "transformer.h.11.mlp.c_proj.weight",
+      "idx": 568816,
+      "sensitivity": 0.07037851959466934
+    },
+    {
+      "iteration": 58,
+      "accuracy": 0.7236238532110092,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 614074,
+      "sensitivity": 0.10119331628084183
+    },
+    {
+      "iteration": 59,
+      "accuracy": 0.7201834862385321,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 614074,
+      "sensitivity": 0.11327838897705078
+    },
+    {
+      "iteration": 60,
+      "accuracy": 0.7178899082568807,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 612952,
+      "sensitivity": 0.04669524356722832
+    },
+    {
+      "iteration": 61,
+      "accuracy": 0.713302752293578,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 196631,
+      "sensitivity": 0.09970209747552872
+    },
+    {
+      "iteration": 62,
+      "accuracy": 0.7155963302752294,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 613956,
+      "sensitivity": 0.05770295485854149
+    },
+    {
+      "iteration": 63,
+      "accuracy": 0.713302752293578,
+      "param": "transformer.h.9.attn.c_attn.weight",
+      "idx": 613096,
+      "sensitivity": 0.062119580805301666
+    },
+    {
+      "iteration": 64,
+      "accuracy": 0.7098623853211009,
+      "param": "transformer.h.8.attn.c_attn.weight",
+      "idx": 613148,
+      "sensitivity": 0.06640304625034332
+    },
+    {
+      "iteration": 65,
+      "accuracy": 0.7041284403669725,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 613482,
+      "sensitivity": 0.0712772011756897
+    },
+    {
+      "iteration": 66,
+      "accuracy": 0.7110091743119266,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 614074,
+      "sensitivity": 0.0859232172369957
+    },
+    {
+      "iteration": 67,
+      "accuracy": 0.713302752293578,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 818530,
+      "sensitivity": 0.08435674011707306
+    },
+    {
+      "iteration": 68,
+      "accuracy": 0.7557339449541285,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1808704,
+      "sensitivity": 0.13196523487567902
+    },
+    {
+      "iteration": 69,
+      "accuracy": 0.713302752293578,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1808704,
+      "sensitivity": 0.27116650342941284
+    },
+    {
+      "iteration": 70,
+      "accuracy": 0.698394495412844,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 198829,
+      "sensitivity": 0.07233119755983353
+    },
+    {
+      "iteration": 71,
+      "accuracy": 0.6857798165137615,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.2540702223777771
+    },
+    {
+      "iteration": 72,
+      "accuracy": 0.676605504587156,
+      "param": "transformer.h.8.attn.c_attn.weight",
+      "idx": 613503,
+      "sensitivity": 0.04915205016732216
+    },
+    {
+      "iteration": 73,
+      "accuracy": 0.6972477064220184,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.09377068281173706
+    },
+    {
+      "iteration": 74,
+      "accuracy": 0.676605504587156,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.2804532051086426
+    },
+    {
+      "iteration": 75,
+      "accuracy": 0.6811926605504587,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 148463,
+      "sensitivity": 0.060299716889858246
+    },
+    {
+      "iteration": 76,
+      "accuracy": 0.698394495412844,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.12469339370727539
+    },
+    {
+      "iteration": 77,
+      "accuracy": 0.6811926605504587,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.128590926527977
+    },
+    {
+      "iteration": 78,
+      "accuracy": 0.7293577981651376,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613999,
+      "sensitivity": 0.10403882712125778
+    },
+    {
+      "iteration": 79,
+      "accuracy": 0.6811926605504587,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613999,
+      "sensitivity": 0.21304574608802795
+    },
+    {
+      "iteration": 80,
+      "accuracy": 0.6674311926605505,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 613554,
+      "sensitivity": 0.10328416526317596
+    },
+    {
+      "iteration": 81,
+      "accuracy": 0.6651376146788991,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 817436,
+      "sensitivity": 0.08105634152889252
+    },
+    {
+      "iteration": 82,
+      "accuracy": 0.6731651376146789,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.09100108593702316
+    },
+    {
+      "iteration": 83,
+      "accuracy": 0.6720183486238532,
+      "param": "transformer.h.8.attn.c_attn.weight",
+      "idx": 614123,
+      "sensitivity": 0.05142801254987717
+    },
+    {
+      "iteration": 84,
+      "accuracy": 0.6697247706422018,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 424602,
+      "sensitivity": 0.08229102194309235
+    },
+    {
+      "iteration": 85,
+      "accuracy": 0.6662844036697247,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.10943430662155151
+    },
+    {
+      "iteration": 86,
+      "accuracy": 0.6674311926605505,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 613119,
+      "sensitivity": 0.07155304402112961
+    },
+    {
+      "iteration": 87,
+      "accuracy": 0.6708715596330275,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 613278,
+      "sensitivity": 0.1042817085981369
+    },
+    {
+      "iteration": 88,
+      "accuracy": 0.6926605504587156,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.0803225114941597
+    },
+    {
+      "iteration": 89,
+      "accuracy": 0.6915137614678899,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 148407,
+      "sensitivity": 0.08323539793491364
+    },
+    {
+      "iteration": 90,
+      "accuracy": 0.6892201834862385,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 424963,
+      "sensitivity": 0.10310496389865875
+    },
+    {
+      "iteration": 91,
+      "accuracy": 0.6639908256880734,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.08513487130403519
+    },
+    {
+      "iteration": 92,
+      "accuracy": 0.6834862385321101,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.11571059376001358
+    },
+    {
+      "iteration": 93,
+      "accuracy": 0.680045871559633,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 147879,
+      "sensitivity": 0.1092199981212616
+    },
+    {
+      "iteration": 94,
+      "accuracy": 0.6628440366972477,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.23608437180519104
+    },
+    {
+      "iteration": 95,
+      "accuracy": 0.661697247706422,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 426647,
+      "sensitivity": 0.08342117071151733
+    },
+    {
+      "iteration": 96,
+      "accuracy": 0.6639908256880734,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 613208,
+      "sensitivity": 0.0868287980556488
+    },
+    {
+      "iteration": 97,
+      "accuracy": 0.6651376146788991,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 818754,
+      "sensitivity": 0.051532745361328125
+    },
+    {
+      "iteration": 98,
+      "accuracy": 0.6594036697247706,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.09952348470687866
+    },
+    {
+      "iteration": 99,
+      "accuracy": 0.676605504587156,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.6246994137763977
+    },
+    {
+      "iteration": 100,
+      "accuracy": 0.6594036697247706,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.16384808719158173
+    },
+    {
+      "iteration": 101,
+      "accuracy": 0.6594036697247706,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 612894,
+      "sensitivity": 0.14987604320049286
+    },
+    {
+      "iteration": 102,
+      "accuracy": 0.6743119266055045,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.08417940884828568
+    },
+    {
+      "iteration": 103,
+      "accuracy": 0.6594036697247706,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547786,
+      "sensitivity": 0.13633425533771515
+    },
+    {
+      "iteration": 104,
+      "accuracy": 0.6571100917431193,
+      "param": "transformer.h.2.attn.c_attn.weight",
+      "idx": 612905,
+      "sensitivity": 0.060384757816791534
+    },
+    {
+      "iteration": 105,
+      "accuracy": 0.6525229357798165,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.19192993640899658
+    },
+    {
+      "iteration": 106,
+      "accuracy": 0.6571100917431193,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.21553760766983032
+    },
+    {
+      "iteration": 107,
+      "accuracy": 0.6559633027522935,
+      "param": "transformer.h.1.attn.c_proj.weight",
+      "idx": 443200,
+      "sensitivity": 0.09497992694377899
+    },
+    {
+      "iteration": 108,
+      "accuracy": 0.6559633027522935,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 614039,
+      "sensitivity": 0.07324595749378204
+    },
+    {
+      "iteration": 109,
+      "accuracy": 0.6559633027522935,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148629,
+      "sensitivity": 0.14415206015110016
+    },
+    {
+      "iteration": 110,
+      "accuracy": 0.6639908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.12264861911535263
+    },
+    {
+      "iteration": 111,
+      "accuracy": 0.6559633027522935,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.08640488237142563
+    },
+    {
+      "iteration": 112,
+      "accuracy": 0.6536697247706422,
+      "param": "transformer.h.5.mlp.c_fc.weight",
+      "idx": 426446,
+      "sensitivity": 0.13163480162620544
+    },
+    {
+      "iteration": 113,
+      "accuracy": 0.6559633027522935,
+      "param": "transformer.h.5.mlp.c_fc.weight",
+      "idx": 818895,
+      "sensitivity": 0.07830438762903214
+    },
+    {
+      "iteration": 114,
+      "accuracy": 0.6548165137614679,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 613427,
+      "sensitivity": 0.1129196286201477
+    },
+    {
+      "iteration": 115,
+      "accuracy": 0.6594036697247706,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 147799,
+      "sensitivity": 0.09972042590379715
+    },
+    {
+      "iteration": 116,
+      "accuracy": 0.6410550458715596,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 613190,
+      "sensitivity": 0.11142974346876144
+    },
+    {
+      "iteration": 117,
+      "accuracy": 0.6387614678899083,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 820035,
+      "sensitivity": 0.0745842382311821
+    },
+    {
+      "iteration": 118,
+      "accuracy": 0.6869266055045872,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.07600764185190201
+    },
+    {
+      "iteration": 119,
+      "accuracy": 0.6387614678899083,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 2216714,
+      "sensitivity": 0.09940949082374573
+    },
+    {
+      "iteration": 120,
+      "accuracy": 0.6399082568807339,
+      "param": "transformer.h.8.attn.c_attn.weight",
+      "idx": 147818,
+      "sensitivity": 0.08544545620679855
+    },
+    {
+      "iteration": 121,
+      "accuracy": 0.6330275229357798,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 426646,
+      "sensitivity": 0.09676650166511536
+    },
+    {
+      "iteration": 122,
+      "accuracy": 0.625,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 424643,
+      "sensitivity": 0.04138007387518883
+    },
+    {
+      "iteration": 123,
+      "accuracy": 0.6215596330275229,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 147792,
+      "sensitivity": 0.06375180929899216
+    },
+    {
+      "iteration": 124,
+      "accuracy": 0.6135321100917431,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1548276,
+      "sensitivity": 0.06963611394166946
+    },
+    {
+      "iteration": 125,
+      "accuracy": 0.5963302752293578,
+      "param": "transformer.h.7.attn.c_attn.weight",
+      "idx": 148596,
+      "sensitivity": 0.12068042904138565
+    },
+    {
+      "iteration": 126,
+      "accuracy": 0.5951834862385321,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148984,
+      "sensitivity": 0.11822843551635742
+    },
+    {
+      "iteration": 127,
+      "accuracy": 0.588302752293578,
+      "param": "transformer.h.8.mlp.c_fc.weight",
+      "idx": 817580,
+      "sensitivity": 0.10249000787734985
+    },
+    {
+      "iteration": 128,
+      "accuracy": 0.5860091743119266,
+      "param": "transformer.h.11.attn.c_attn.weight",
+      "idx": 148984,
+      "sensitivity": 0.09842881560325623
+    },
+    {
+      "iteration": 129,
+      "accuracy": 0.5791284403669725,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547846,
+      "sensitivity": 0.05869104340672493
+    },
+    {
+      "iteration": 130,
+      "accuracy": 0.5791284403669725,
+      "param": "transformer.h.3.attn.c_attn.weight",
+      "idx": 148394,
+      "sensitivity": 0.09797641634941101
+    },
+    {
+      "iteration": 131,
+      "accuracy": 0.5779816513761468,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 199161,
+      "sensitivity": 0.07182957977056503
+    },
+    {
+      "iteration": 132,
+      "accuracy": 0.5940366972477065,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.11180843412876129
+    },
+    {
+      "iteration": 133,
+      "accuracy": 0.5779816513761468,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.14213941991329193
+    },
+    {
+      "iteration": 134,
+      "accuracy": 0.5871559633027523,
+      "param": "transformer.h.0.mlp.c_proj.weight",
+      "idx": 856586,
+      "sensitivity": 0.058951977640390396
+    },
+    {
+      "iteration": 135,
+      "accuracy": 0.5814220183486238,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 819636,
+      "sensitivity": 0.08679088950157166
+    },
+    {
+      "iteration": 136,
+      "accuracy": 0.5837155963302753,
+      "param": "transformer.h.4.attn.c_attn.weight",
+      "idx": 148984,
+      "sensitivity": 0.11424611508846283
+    },
+    {
+      "iteration": 137,
+      "accuracy": 0.5711009174311926,
+      "param": "transformer.h.1.mlp.c_fc.weight",
+      "idx": 817889,
+      "sensitivity": 0.059540703892707825
+    },
+    {
+      "iteration": 138,
+      "accuracy": 0.5653669724770642,
+      "param": "transformer.h.10.mlp.c_proj.weight",
+      "idx": 1377520,
+      "sensitivity": 0.06447384506464005
+    },
+    {
+      "iteration": 139,
+      "accuracy": 0.5596330275229358,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 818198,
+      "sensitivity": 0.08234072476625443
+    },
+    {
+      "iteration": 140,
+      "accuracy": 0.5561926605504587,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 426189,
+      "sensitivity": 0.08488582074642181
+    },
+    {
+      "iteration": 141,
+      "accuracy": 0.5504587155963303,
+      "param": "transformer.h.3.mlp.c_proj.weight",
+      "idx": 1439679,
+      "sensitivity": 0.07441726326942444
+    },
+    {
+      "iteration": 142,
+      "accuracy": 0.5470183486238532,
+      "param": "transformer.h.0.mlp.c_proj.weight",
+      "idx": 856586,
+      "sensitivity": 0.12538638710975647
+    },
+    {
+      "iteration": 143,
+      "accuracy": 0.5458715596330275,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1547846,
+      "sensitivity": 0.08487740904092789
+    },
+    {
+      "iteration": 144,
+      "accuracy": 0.5481651376146789,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.16330194473266602
+    },
+    {
+      "iteration": 145,
+      "accuracy": 0.5458715596330275,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 426418,
+      "sensitivity": 0.05994056165218353
+    },
+    {
+      "iteration": 146,
+      "accuracy": 0.5458715596330275,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 1374935,
+      "sensitivity": 0.15741965174674988
+    },
+    {
+      "iteration": 147,
+      "accuracy": 0.5435779816513762,
+      "param": "transformer.h.4.mlp.c_fc.weight",
+      "idx": 426812,
+      "sensitivity": 0.11132132261991501
+    },
+    {
+      "iteration": 148,
+      "accuracy": 0.5447247706422018,
+      "param": "transformer.h.8.attn.c_attn.weight",
+      "idx": 613507,
+      "sensitivity": 0.13195131719112396
+    },
+    {
+      "iteration": 149,
+      "accuracy": 0.5435779816513762,
+      "param": "transformer.h.5.mlp.c_fc.weight",
+      "idx": 424102,
+      "sensitivity": 0.13130393624305725
+    },
+    {
+      "iteration": 150,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.3.mlp.c_proj.weight",
+      "idx": 1345215,
+      "sensitivity": 0.123015396296978
+    },
+    {
+      "iteration": 151,
+      "accuracy": 0.5401376146788991,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.15986713767051697
+    },
+    {
+      "iteration": 152,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.16669589281082153
+    },
+    {
+      "iteration": 153,
+      "accuracy": 0.5401376146788991,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.32004833221435547
+    },
+    {
+      "iteration": 154,
+      "accuracy": 0.5401376146788991,
+      "param": "transformer.h.5.attn.c_attn.weight",
+      "idx": 613261,
+      "sensitivity": 0.11488751322031021
+    },
+    {
+      "iteration": 155,
+      "accuracy": 0.5412844036697247,
+      "param": "transformer.h.3.mlp.c_fc.weight",
+      "idx": 426757,
+      "sensitivity": 0.06400974839925766
+    },
+    {
+      "iteration": 156,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.14470520615577698
+    },
+    {
+      "iteration": 157,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.17673908174037933
+    },
+    {
+      "iteration": 158,
+      "accuracy": 0.7259174311926605,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.1721392720937729
+    },
+    {
+      "iteration": 159,
+      "accuracy": 0.5263761467889908,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.4404357373714447
+    },
+    {
+      "iteration": 160,
+      "accuracy": 0.5447247706422018,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.4313777983188629
+    },
+    {
+      "iteration": 161,
+      "accuracy": 0.5412844036697247,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.19965161383152008
+    },
+    {
+      "iteration": 162,
+      "accuracy": 0.5871559633027523,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1808704,
+      "sensitivity": 0.19022567570209503
+    },
+    {
+      "iteration": 163,
+      "accuracy": 0.5412844036697247,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1808704,
+      "sensitivity": 0.22197817265987396
+    },
+    {
+      "iteration": 164,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.1800915151834488
+    },
+    {
+      "iteration": 165,
+      "accuracy": 0.5412844036697247,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.31063327193260193
+    },
+    {
+      "iteration": 166,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.18138930201530457
+    },
+    {
+      "iteration": 167,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.21256068348884583
+    },
+    {
+      "iteration": 168,
+      "accuracy": 0.5665137614678899,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.7190160751342773
+    },
+    {
+      "iteration": 169,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.21802708506584167
+    },
+    {
+      "iteration": 170,
+      "accuracy": 0.7259174311926605,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.2900125980377197
+    },
+    {
+      "iteration": 171,
+      "accuracy": 0.5263761467889908,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 1.1037650108337402
+    },
+    {
+      "iteration": 172,
+      "accuracy": 0.7259174311926605,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.6405935287475586
+    },
+    {
+      "iteration": 173,
+      "accuracy": 0.5263761467889908,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 1.0240885019302368
+    },
+    {
+      "iteration": 174,
+      "accuracy": 0.5424311926605505,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.3114301264286041
+    },
+    {
+      "iteration": 175,
+      "accuracy": 0.5217889908256881,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1844106,
+      "sensitivity": 0.25178763270378113
+    },
+    {
+      "iteration": 176,
+      "accuracy": 0.5401376146788991,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.8773314356803894
+    },
+    {
+      "iteration": 177,
+      "accuracy": 0.5217889908256881,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.7959027290344238
+    },
+    {
+      "iteration": 178,
+      "accuracy": 0.5504587155963303,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 4.299902439117432
+    },
+    {
+      "iteration": 179,
+      "accuracy": 0.533256880733945,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.2615744471549988
+    },
+    {
+      "iteration": 180,
+      "accuracy": 0.5298165137614679,
+      "param": "transformer.h.5.mlp.c_fc.weight",
+      "idx": 426433,
+      "sensitivity": 0.14475330710411072
+    },
+    {
+      "iteration": 181,
+      "accuracy": 0.5217889908256881,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.24340926110744476
+    },
+    {
+      "iteration": 182,
+      "accuracy": 0.625,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 511935,
+      "sensitivity": 1.4072812795639038
+    },
+    {
+      "iteration": 183,
+      "accuracy": 0.5298165137614679,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 6.578676700592041
+    },
+    {
+      "iteration": 184,
+      "accuracy": 0.7649082568807339,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.20075541734695435
+    },
+    {
+      "iteration": 185,
+      "accuracy": 0.6330275229357798,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 1.5158213376998901
+    },
+    {
+      "iteration": 186,
+      "accuracy": 0.6513761467889908,
+      "param": "transformer.h.6.attn.c_attn.weight",
+      "idx": 148348,
+      "sensitivity": 0.3589599132537842
+    },
+    {
+      "iteration": 187,
+      "accuracy": 0.7786697247706422,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.5365817546844482
+    },
+    {
+      "iteration": 188,
+      "accuracy": 0.5309633027522935,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.9686153531074524
+    },
+    {
+      "iteration": 189,
+      "accuracy": 0.7786697247706422,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 0.3424960672855377
+    },
+    {
+      "iteration": 190,
+      "accuracy": 0.7706422018348624,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 185994,
+      "sensitivity": 0.11151646077632904
+    },
+    {
+      "iteration": 191,
+      "accuracy": 0.5986238532110092,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.45678192377090454
+    },
+    {
+      "iteration": 192,
+      "accuracy": 0.5424311926605505,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1844106,
+      "sensitivity": 1.768994688987732
+    },
+    {
+      "iteration": 193,
+      "accuracy": 0.5389908256880734,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330250,
+      "sensitivity": 1.5333201885223389
+    },
+    {
+      "iteration": 194,
+      "accuracy": 0.5355504587155964,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.11504760384559631
+    },
+    {
+      "iteration": 195,
+      "accuracy": 0.5217889908256881,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.3040030598640442
+    },
+    {
+      "iteration": 196,
+      "accuracy": 0.6938073394495413,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 1844106,
+      "sensitivity": 1.3694137334823608
+    },
+    {
+      "iteration": 197,
+      "accuracy": 0.5240825688073395,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 2.851747989654541
+    },
+    {
+      "iteration": 198,
+      "accuracy": 0.5412844036697247,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.7205158472061157
+    },
+    {
+      "iteration": 199,
+      "accuracy": 0.5240825688073395,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 2330559,
+      "sensitivity": 0.31521788239479065
+    },
+    {
+      "iteration": 200,
+      "accuracy": 0.5435779816513762,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 1402047,
+      "sensitivity": 0.14171350002288818
+    },
+    {
+      "iteration": 201,
+      "accuracy": 0.694954128440367,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.24744433164596558
+    },
+    {
+      "iteration": 202,
+      "accuracy": 0.5435779816513762,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.17221207916736603
+    },
+    {
+      "iteration": 203,
+      "accuracy": 0.694954128440367,
+      "param": "transformer.h.1.mlp.c_proj.weight",
+      "idx": 860298,
+      "sensitivity": 0.3244870901107788
+    },
+    {
+      "iteration": 204,
+      "accuracy": 0.5653669724770642,
+      "param": "transformer.h.2.mlp.c_proj.weight",
+      "idx": 511935,
+      "sensitivity": 2.151188611984253
+    },
+    {
+      "iteration": 205,
+      "accuracy": 0.5137614678899083,
+      "param": "transformer.h.2.mlp.c_fc.weight",
+      "idx": 424602,
+      "sensitivity": 0.5510554313659668
+    }
+  ]
+}

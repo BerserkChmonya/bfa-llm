@@ -1,0 +1,45 @@
+# =====================================================================
+# BFA on LLMs — project requirements
+# Works for: local (RTX 5070, WSL Ubuntu) and Kaggle / Colab
+# =====================================================================
+#
+# PyTorch is NOT listed here on purpose:
+#   - Kaggle/Colab ship their own CUDA-matched torch -> don't reinstall it.
+#   - Locally, RTX 5070 (Blackwell, sm_120) needs a CUDA 12.8+ build:
+#       pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#     (the old cu121 build will NOT run on the 5070)
+#
+# Then:  pip install -r requirements.txt
+# Verify: python -c "import torch; print(torch.__version__, torch.cuda.get_device_name(0))"
+# =====================================================================
+
+# --- Core HF stack ---
+transformers>=5.3.0        # version used for Stage 1 results
+accelerate>=1.0.0          # device_map="auto", offloading for 7-8B models
+safetensors>=0.4.0
+huggingface_hub>=0.25.0    # pulling/pushing private checkpoints
+tokenizers>=0.20.0
+sentencepiece>=0.2.0       # LLaMA / Gemma tokenizers
+protobuf>=4.25.0
+
+# --- Data & evaluation ---
+datasets>=3.0.0            # SST-2, TREC, MMLU, etc.
+evaluate>=0.4.0
+scikit-learn>=1.4.0        # accuracy / F1
+lm-eval>=0.4.5             # MMLU / benchmark eval (GenBFA, SilentStriker setups)
+
+# --- Quantization & efficient fine-tuning (LLaMA-3-8B, DeepSeek-7B) ---
+bitsandbytes>=0.45.3       # INT8 / 4-bit; >=0.45.3 needed for Blackwell support
+peft>=0.13.0               # LoRA fine-tuning when full FT doesn't fit in VRAM
+
+# --- Numerics & utilities ---
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+tqdm>=4.66.0
+pyyaml>=6.0                # experiment configs
+
+# --- Logging & plotting (results for the paper/thesis) ---
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tensorboard>=2.16.0        # optional: attack-progress curves

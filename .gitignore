@@ -1,0 +1,21 @@
+# environments
+venv*/
+.venv/
+
+# caches / large local artifacts
+hf_cache/
+checkpoints/
+data/
+results/*.pt
+**/trainer_tmp/
+
+# python
+__pycache__/
+*.pyc
+
+# notebooks
+.ipynb_checkpoints/
+
+# secrets
+kaggle.json
+.env
