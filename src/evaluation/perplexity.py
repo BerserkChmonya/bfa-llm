@@ -28,7 +28,7 @@ def evaluate_perplexity(model, tokenizer, max_length: int = 2048,
     if device is None:
         device = next(model.parameters()).device
 
-    data = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    data = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
     text = "\n\n".join(d for d in data["text"] if d.strip())
     ids = tokenizer(text, return_tensors="pt").input_ids
     if limit_tokens:
