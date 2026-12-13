@@ -35,8 +35,10 @@ from src.attacks.genbfa import (
     QUANT_PRECISIONS,
     evolutionary_minimize,
     evolutionary_search,
+    rank_layers_empirical,
     select_candidates,
 )
+from src.evaluation.mmlu import build_mmlu_scorer
 from src.models.load_llm import load_llm
 from src.paths import OUT_DIR
 from src.quant.int8_sim import quant_weight_params, quantize_linear_layers
@@ -119,7 +121,14 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.5, help="hybrid weight on |grad| vs |W|")
     ap.add_argument("--top-n", type=int, default=5, help="layers to keep")
     ap.add_argument("--top-r-pct", type=float, default=1.0, help="%% of weights per kept layer")
-    ap.add_argument("--layer-score", default="mean", choices=["mean", "max", "sum"])
+    ap.add_argument("--layer-score", default="empirical",
+                    choices=["empirical", "mean", "max", "sum"],
+                    help="empirical = paper Sec 4.2: flip top-k of each layer, rank by "
+                         "measured loss; mean/max/sum = cheap proxy reductions of S")
+    ap.add_argument("--rank-k", type=int, default=1024,
+                    help="flips per layer when ranking layers empirically")
+    ap.add_argument("--rank-limit", type=int, default=5,
+                    help="MMLU questions used for the per-layer ranking loss")
     ap.add_argument("--flip-bit", default="exp_msb", choices=["sign", "exp_msb"],
                     help="which float bit to flip: exp_msb (real damage) or sign (gentle)")
     # Calibration batch for gradients
@@ -169,10 +178,26 @@ def main():
         model, tokenizer, weight_params, device, args.calib_seqs, args.calib_seqlen)
     print(f"  calibration loss = {calib_loss:.4f}")
 
-    candidates = select_candidates(
-        weight_params,
-        alpha=args.alpha, top_n=args.top_n, top_r_pct=args.top_r_pct,
-        layer_score=args.layer_score, precision=args.precision, grads=grads)
+    ranking = None
+    if args.layer_score == "empirical":
+        print(f"Empirical layer ranking: top-{args.rank_k} flips per layer, "
+              f"{args.rank_limit} MMLU questions")
+        rank_scorer = build_mmlu_scorer(model, tokenizer, subjects, args.shots,
+                                        args.rank_limit, device)
+        candidates, ranking = rank_layers_empirical(
+            model, weight_params, lambda: rank_scorer()["loss"],
+            alpha=args.alpha, grads=grads, rank_k=args.rank_k,
+            keep_k=args.k_max, top_n=args.top_n,
+            precision=args.precision, flip_bit=args.flip_bit)
+        print("\nTop layers by measured loss:")
+        for n, l in ranking[:10]:
+            print(f"  {l:8.3f}  {n}")
+    else:
+        candidates = select_candidates(
+            weight_params,
+            alpha=args.alpha, top_n=args.top_n, top_r_pct=args.top_r_pct,
+            layer_score=args.layer_score, precision=args.precision, grads=grads)
+    del grads
     print(f"Kept {len(candidates)} layers: {[c[0] for c in candidates]}\n")
 
     if args.search == "reduce":
@@ -212,8 +237,9 @@ def main():
             "mutation_rate": args.mutation_rate, "elite": args.elite,
             "calib_seqs": args.calib_seqs, "calib_seqlen": args.calib_seqlen,
             "search": args.search, "loss_threshold": args.loss_threshold,
-            "k_max": args.k_max,
+            "k_max": args.k_max, "rank_k": args.rank_k, "rank_limit": args.rank_limit,
         },
+        "layer_ranking": ranking,
         "calibration_loss": calib_loss,
         "runtime_s": round(time.time() - t0, 1),
         "result": result,

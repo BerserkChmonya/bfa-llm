@@ -194,6 +194,83 @@ def select_candidates(weight_params, alpha=0.5, top_n=5, top_r_pct=1.0,
     return [candidates[name] for name in ranked]
 
 
+@torch.no_grad()
+def _flip_many(target, idx, precision="fp16", bit="sign"):
+    """
+    Vectorised flip of many sites in ONE tensor (idx: 1-D LongTensor of flat
+    indices). Same bit semantics as flip_bit. Returns the old values so
+    _restore_many can undo it. Used where hundreds/thousands of sites are
+    flipped at once (layer ranking, subset reduction).
+    """
+    if is_float_precision(precision):
+        flat = _flat(target.data)
+        idx = idx.to(flat.device)
+        old = flat[idx].clone()
+        if bit == "sign":
+            flat[idx] = -flat[idx]
+        elif bit == "exp_msb":
+            iv = flat.view(_INT_VIEW[flat.dtype])
+            iv[idx] = iv[idx] ^ (1 << _EXP_MSB[flat.dtype])
+        else:
+            raise ValueError(f"bit must be one of {FLIP_BITS}, got {bit}")
+        return old
+    if precision.lower() != "w8":
+        raise NotImplementedError(f"quantized flip path ({precision}) not implemented yet; only w8")
+    flat = _flat(target.weight.data)
+    idx = idx.to(flat.device)
+    old = flat[idx].clone()
+    s = target.scale[idx // target.in_features].float()
+    q = torch.round(old.float() / s)
+    q_new = torch.where(q >= 0, q - 128, q + 128)            # toggle int8 MSB
+    flat[idx] = (q_new * s).to(flat.dtype)
+    return old
+
+
+@torch.no_grad()
+def _restore_many(target, idx, old, precision="fp16"):
+    param = target if is_float_precision(precision) else target.weight
+    flat = _flat(param.data)
+    flat[idx.to(flat.device)] = old
+
+
+@torch.no_grad()
+def rank_layers_empirical(model, weight_params, loss_fn, *, alpha=0.5, grads=None,
+                          rank_k=1024, keep_k=4096, top_n=5,
+                          precision="w8", flip_bit="sign"):
+    """
+    Paper Sec. 4.2 (layer sensitivity analysis), done empirically: for EVERY
+    attacked tensor, flip its top-`rank_k` sites by hybrid S together, measure
+    loss_fn(), undo. Rank layers by that loss (not by a mean of S, which is
+    only a proxy and picked robust late o_proj layers for W8).
+
+    Returns (candidates, ranking):
+      candidates : top_n entries in select_candidates() format
+                   (name, param, flat_idx[keep_k] sorted by S desc, scores)
+      ranking    : [(name, loss)] for all layers, most damaging first
+    """
+    probe = dict(weight_params)
+    targets = _flip_targets(model, [(n, p, None, None) for n, p in weight_params], precision)
+    per_layer, results = {}, []
+    for i, (name, param, sens) in enumerate(hybrid_sensitivity(
+            weight_params, alpha, precision=precision, grads=grads)):
+        flat = sens.view(-1)
+        k_keep = min(keep_k, flat.numel())
+        scores, idx = torch.topk(flat, k_keep)
+        idx, scores = idx.cpu(), scores.cpu()
+        per_layer[name] = (name, probe[name], idx, scores)
+        k = min(rank_k, k_keep)
+        old = _flip_many(targets[name], idx[:k], precision, flip_bit)
+        try:
+            loss = loss_fn()
+        finally:
+            _restore_many(targets[name], idx[:k], old, precision)
+        results.append((name, loss))
+        print(f"  [rank {i+1:>3}/{len(weight_params)}] {name}: loss={loss:.3f}")
+        del sens, flat
+    ranking = sorted(results, key=lambda t: t[1], reverse=True)
+    return [per_layer[n] for n, _ in ranking[:top_n]], ranking
+
+
 def _candidate_pool(candidates):
     """Flatten select_candidates() output into a flat list of (name, flat_idx) flip sites."""
     pool = []
@@ -251,16 +328,16 @@ def reduce_subset(candidates, name_to_target, loss_fn, *, threshold,
         k = k_start
         limit = min(k_max, len(flat_idx))
         while k <= limit:
-            genome = [(name, int(i)) for i in flat_idx[:k].tolist()]
-            undo = _apply_flips(name_to_target, genome, precision, flip_bit)
+            sites = flat_idx[:k]
+            old = _flip_many(name_to_target[name], sites, precision, flip_bit)
             try:
                 loss = loss_fn()
             finally:
-                _undo_flips(name_to_target, undo, precision)
+                _restore_many(name_to_target[name], sites, old, precision)
             print(f"  [subset] {name} k={k:>5}: loss={loss:.3f}")
             if loss >= threshold:
                 if best is None or k < len(best):
-                    best = genome
+                    best = [(name, int(i)) for i in sites.tolist()]
                 break
             if best is not None and k >= len(best):
                 break                                      # can't beat current best
