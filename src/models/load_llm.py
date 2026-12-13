@@ -49,26 +49,25 @@ def load_llm(model_id: str, precision: str = "w8", device: str = "cuda:0"):
     in transformers 5.x and crashes the forward pass; the native Phi3 class
     works. Phi-3 and LLaMA are both natively supported.
 
-    For quantized models device placement is handled by device_map and the
-    model must NOT be .to()'d afterwards. For full precision we move it
-    to `device` ourselves.
+    Device placement is handled by device_map for both paths: weights stream
+    straight onto `device` instead of materializing a full copy in CPU RAM and
+    then being .to()'d (that peak OOM-kills on memory-limited hosts, e.g. WSL).
+    The model must NOT be .to()'d afterwards.
     """
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=False)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
     qconfig = _quant_config(precision)
-    kwargs = dict(attn_implementation="eager", trust_remote_code=False)
+    kwargs = dict(attn_implementation="eager", trust_remote_code=False,
+                  low_cpu_mem_usage=True, device_map={"": device})
 
     if qconfig is not None:
-        kwargs.update(quantization_config=qconfig, device_map={"": device})
+        kwargs.update(quantization_config=qconfig)
     else:
-        dtype = torch.bfloat16 if precision == "bf16" else torch.float16
-        kwargs.update(dtype=dtype)
+        kwargs.update(dtype=torch.bfloat16 if precision == "bf16" else torch.float16)
 
     model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
-    if qconfig is None:
-        model = model.to(device)
 
     model.eval()
     print(f"Loaded {model_id} [{precision}] | params={sum(p.numel() for p in model.parameters())/1e9:.2f}B "

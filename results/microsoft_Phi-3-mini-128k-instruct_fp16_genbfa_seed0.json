@@ -1,0 +1,152 @@
+{
+  "model": "microsoft/Phi-3-mini-128k-instruct",
+  "precision": "fp16",
+  "device": "NVIDIA GeForce RTX 5070",
+  "seed": 0,
+  "subjects": [
+    "astronomy"
+  ],
+  "config": {
+    "alpha": 0.5,
+    "top_n": 5,
+    "top_r_pct": 1.0,
+    "layer_score": "mean",
+    "flip_bit": "exp_msb",
+    "shots": 5,
+    "search_limit": 50,
+    "final_limit": 152,
+    "pop_size": 20,
+    "generations": 15,
+    "max_flips": 10,
+    "flip_penalty": 0.02,
+    "mutation_rate": 0.3,
+    "elite": 2,
+    "calib_seqs": 1,
+    "calib_seqlen": 512
+  },
+  "calibration_loss": 1.8785218000411987,
+  "runtime_s": 1694.3,
+  "result": {
+    "best": [
+      [
+        "model.layers.29.self_attn.o_proj.weight",
+        7373453
+      ],
+      [
+        "model.layers.28.self_attn.o_proj.weight",
+        5740413
+      ],
+      [
+        "model.layers.27.self_attn.o_proj.weight",
+        8887421
+      ]
+    ],
+    "n_flips": 3,
+    "search_fitness": 0.7,
+    "search_drop": 0.76,
+    "final": {
+      "accuracy": 0.15789473684210525,
+      "drop": 0.625,
+      "per_subject": {
+        "astronomy": 0.15789473684210525
+      },
+      "n": 152
+    },
+    "baseline": {
+      "search": 0.86,
+      "final": 0.7828947368421053
+    },
+    "history": [
+      {
+        "gen": 1,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 2,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 3,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 4,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 5,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 6,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 7,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 8,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 9,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 10,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 11,
+        "fitness": 0.6799999999999999,
+        "drop": 0.72,
+        "n_flips": 2
+      },
+      {
+        "gen": 12,
+        "fitness": 0.7,
+        "drop": 0.76,
+        "n_flips": 3
+      },
+      {
+        "gen": 13,
+        "fitness": 0.7,
+        "drop": 0.76,
+        "n_flips": 3
+      },
+      {
+        "gen": 14,
+        "fitness": 0.7,
+        "drop": 0.76,
+        "n_flips": 3
+      },
+      {
+        "gen": 15,
+        "fitness": 0.7,
+        "drop": 0.76,
+        "n_flips": 3
+      }
+    ]
+  }
+}

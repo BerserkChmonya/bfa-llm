@@ -2,12 +2,6 @@
   "model": "microsoft/Phi-3-mini-128k-instruct",
   "precision": "w8",
   "device": "NVIDIA GeForce RTX 5070",
-  "mmlu": {
-    "accuracy": 0.86,
-    "per_subject": {
-      "astronomy": 0.86
-    },
-    "n": 50
-  },
-  "runtime_s": 14.2
+  "perplexity": 5.8030829429626465,
+  "runtime_s": 34.8
 }

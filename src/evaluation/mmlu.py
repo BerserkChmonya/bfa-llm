@@ -66,7 +66,7 @@ def evaluate_mmlu(model, tokenizer, subjects="astronomy", n_shots: int = 5,
         for ex in test:
             prompt = prefix + _format_question(ex, include_answer=False)
             ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
-            logits = model(ids).logits[0, -1]               # next-token logits
+            logits = model(ids, use_cache=False).logits[0, -1]               # next-token logits
             choice_logits = torch.tensor([logits[i] for i in letter_ids])
             pred = int(choice_logits.argmax())
             correct += int(pred == ex["answer"])
@@ -77,3 +77,46 @@ def evaluate_mmlu(model, tokenizer, subjects="astronomy", n_shots: int = 5,
         print(f"  MMLU/{subject}: {acc:.4f} ({len(test)} q)")
 
     return {"accuracy": total_correct / total_n, "per_subject": per_subject, "n": total_n}
+
+
+@torch.no_grad()
+def build_mmlu_scorer(model, tokenizer, subjects="astronomy", n_shots: int = 5,
+                      limit: int | None = None, device: str | None = None):
+    """
+    Precompute the question set once and return a zero-arg callable that
+    re-scores the *current* model weights, returning the same dict as
+    evaluate_mmlu. Use this when scoring the same questions many times (e.g.
+    an attack search): the dataset load, few-shot prefix and tokenization all
+    happen once here, so each call() is just forward passes.
+    """
+    if isinstance(subjects, str):
+        subjects = [subjects]
+    if device is None:
+        device = next(model.parameters()).device
+
+    letter_ids = [tokenizer(f" {c}", add_special_tokens=False).input_ids[-1] for c in CHOICES]
+
+    items, subject_n = [], {}
+    for subject in subjects:
+        prefix = _build_fewshot_prefix(subject, n_shots)
+        test = load_dataset("cais/mmlu", subject, split="test")
+        if limit:
+            test = test.select(range(min(limit, len(test))))
+        subject_n[subject] = len(test)
+        for ex in test:
+            prompt = prefix + _format_question(ex, include_answer=False)
+            ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
+            items.append((subject, ids, ex["answer"]))
+
+    @torch.no_grad()
+    def score() -> dict:
+        correct = {s: 0 for s in subjects}
+        for subject, ids, answer in items:
+            logits = model(ids, use_cache=False).logits[0, -1]
+            choice_logits = torch.tensor([logits[i] for i in letter_ids])
+            correct[subject] += int(int(choice_logits.argmax()) == answer)
+        per_subject = {s: correct[s] / subject_n[s] for s in subjects}
+        total_correct, total_n = sum(correct.values()), sum(subject_n.values())
+        return {"accuracy": total_correct / total_n, "per_subject": per_subject, "n": total_n}
+
+    return score
