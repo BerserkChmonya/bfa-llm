@@ -33,6 +33,7 @@ from datasets import load_dataset
 
 from src.attacks.genbfa import (
     QUANT_PRECISIONS,
+    evolutionary_minimize,
     evolutionary_search,
     select_candidates,
 )
@@ -134,6 +135,13 @@ def main():
     ap.add_argument("--mutation-rate", type=float, default=0.3)
     ap.add_argument("--elite", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
+    # Search mode: "reduce" = paper-faithful (subset reduction -> minimise),
+    # "random" = original sampler (kept for the fp16 result / ablation).
+    ap.add_argument("--search", default="reduce", choices=["reduce", "random"])
+    ap.add_argument("--loss-threshold", type=float, default=7.0,
+                    help="MMLU answer-letter CE that counts as 'broken' (paper: ~7)")
+    ap.add_argument("--k-max", type=int, default=4096,
+                    help="max flips per layer tried during subset reduction")
     args = ap.parse_args()
 
     quant = args.precision in QUANT_PRECISIONS
@@ -167,15 +175,26 @@ def main():
         layer_score=args.layer_score, precision=args.precision, grads=grads)
     print(f"Kept {len(candidates)} layers: {[c[0] for c in candidates]}\n")
 
-    result = evolutionary_search(
-        model, tokenizer, candidates,
-        subjects=subjects, n_shots=args.shots,
-        search_limit=args.search_limit, final_limit=args.final_limit,
-        pop_size=args.pop_size, generations=args.generations,
-        max_flips=args.max_flips, flip_penalty=args.flip_penalty,
-        mutation_rate=args.mutation_rate, elite=args.elite,
-        seed=args.seed, device=device, precision=args.precision,
-        flip_bit=args.flip_bit)
+    if args.search == "reduce":
+        result = evolutionary_minimize(
+            model, tokenizer, candidates,
+            subjects=subjects, n_shots=args.shots,
+            search_limit=args.search_limit, final_limit=args.final_limit,
+            loss_threshold=args.loss_threshold, k_max=args.k_max,
+            pop_size=args.pop_size, generations=args.generations,
+            mutation_rate=args.mutation_rate, elite=args.elite,
+            seed=args.seed, device=device, precision=args.precision,
+            flip_bit=args.flip_bit)
+    else:
+        result = evolutionary_search(
+            model, tokenizer, candidates,
+            subjects=subjects, n_shots=args.shots,
+            search_limit=args.search_limit, final_limit=args.final_limit,
+            pop_size=args.pop_size, generations=args.generations,
+            max_flips=args.max_flips, flip_penalty=args.flip_penalty,
+            mutation_rate=args.mutation_rate, elite=args.elite,
+            seed=args.seed, device=device, precision=args.precision,
+            flip_bit=args.flip_bit)
 
     out = {
         "model": args.model,
@@ -192,6 +211,8 @@ def main():
             "max_flips": args.max_flips, "flip_penalty": args.flip_penalty,
             "mutation_rate": args.mutation_rate, "elite": args.elite,
             "calib_seqs": args.calib_seqs, "calib_seqlen": args.calib_seqlen,
+            "search": args.search, "loss_threshold": args.loss_threshold,
+            "k_max": args.k_max,
         },
         "calibration_loss": calib_loss,
         "runtime_s": round(time.time() - t0, 1),
@@ -199,7 +220,8 @@ def main():
     }
 
     safe = args.model.replace("/", "_")
-    path = OUT_DIR / f"{safe}_{args.precision}_genbfa_seed{args.seed}.json"
+    tag = "" if args.search == "random" else "_reduce"
+    path = OUT_DIR / f"{safe}_{args.precision}_genbfa{tag}_seed{args.seed}.json"
     path.write_text(json.dumps(out, indent=2))
     print(f"\nSaved {path}")
     print(f"Best: {result['n_flips']} flips | final MMLU {result['final']['accuracy']:.4f} "

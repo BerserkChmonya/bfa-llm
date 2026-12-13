@@ -19,3 +19,4 @@ __pycache__/
 # secrets
 kaggle.json
 .env
+kaggle_token.txt

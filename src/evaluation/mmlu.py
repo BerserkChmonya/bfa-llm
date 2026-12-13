@@ -111,12 +111,19 @@ def build_mmlu_scorer(model, tokenizer, subjects="astronomy", n_shots: int = 5,
     @torch.no_grad()
     def score() -> dict:
         correct = {s: 0 for s in subjects}
+        loss_sum = 0.0
         for subject, ids, answer in items:
-            logits = model(ids, use_cache=False).logits[0, -1]
-            choice_logits = torch.tensor([logits[i] for i in letter_ids])
+            logits = model(ids, use_cache=False).logits[0, -1].float()
+            choice_logits = logits[letter_ids].cpu()
             correct[subject] += int(int(choice_logits.argmax()) == answer)
+            # Full-vocabulary cross-entropy of the correct answer letter: a
+            # continuous damage signal (accuracy is a flat plateau for the search).
+            # The paper's loss threshold (~7) is on this kind of CE.
+            ce = -torch.log_softmax(logits, dim=-1)[letter_ids[answer]].item()
+            loss_sum += ce if ce == ce else 1e4          # NaN (broken fp16 model) -> huge
         per_subject = {s: correct[s] / subject_n[s] for s in subjects}
         total_correct, total_n = sum(correct.values()), sum(subject_n.values())
-        return {"accuracy": total_correct / total_n, "per_subject": per_subject, "n": total_n}
+        return {"accuracy": total_correct / total_n, "per_subject": per_subject,
+                "n": total_n, "loss": min(loss_sum / total_n, 1e4)}
 
     return score

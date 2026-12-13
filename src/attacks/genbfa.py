@@ -233,6 +233,158 @@ def _undo_flips(name_to_target, undo, precision="fp16"):
 
 
 @torch.no_grad()
+def reduce_subset(candidates, name_to_target, loss_fn, *, threshold,
+                  precision="w8", flip_bit="sign", k_start=1, k_max=4096):
+    """
+    Paper Sec. 4.3 (weight subset reduction). For each kept layer, flip its
+    top-k sites by S *together*, doubling k until loss >= threshold. Return
+    the smallest breaking set found (list of (name, flat_idx)), or None.
+
+    This is what makes INT8 work: bounded int8 flips only hurt on specific
+    weights, so instead of sampling a few random sites from ~1e6 candidates we
+    first find a set that already breaks the model, then minimise it.
+    The printed (layer, k, loss) lines double as a sanity probe: if loss never
+    rises even at k_max, the flips are not reaching the forward pass.
+    """
+    best = None
+    for name, _param, flat_idx, _scores in candidates:   # flat_idx sorted by S desc
+        k = k_start
+        limit = min(k_max, len(flat_idx))
+        while k <= limit:
+            genome = [(name, int(i)) for i in flat_idx[:k].tolist()]
+            undo = _apply_flips(name_to_target, genome, precision, flip_bit)
+            try:
+                loss = loss_fn()
+            finally:
+                _undo_flips(name_to_target, undo, precision)
+            print(f"  [subset] {name} k={k:>5}: loss={loss:.3f}")
+            if loss >= threshold:
+                if best is None or k < len(best):
+                    best = genome
+                break
+            if best is not None and k >= len(best):
+                break                                      # can't beat current best
+            k *= 2
+    return best
+
+
+@torch.no_grad()
+def evolutionary_minimize(model, tokenizer, candidates, *,
+                          subjects="astronomy", n_shots=5,
+                          search_limit=20, final_limit=152,
+                          loss_threshold=7.0, k_max=4096,
+                          pop_size=20, generations=30,
+                          mutation_rate=0.5, elite=2, seed=0, device=None,
+                          precision="w8", flip_bit="sign"):
+    """
+    Paper-faithful GenBFA (AttentionBreaker) search:
+      1. reduce_subset -> smallest set B whose joint flip pushes loss >= threshold
+      2. GA over subsets of B; genomes are kept / dropped flips of B.
+         Rank (lexicographic): still breaks the model > fewer flips > higher loss.
+    Fitness uses the continuous MMLU CE loss on `search_limit` questions;
+    the final genome is re-scored on `final_limit` (accuracy + loss).
+    """
+    rng = random.Random(seed)
+    name_to_target = _flip_targets(model, candidates, precision)
+    search_scorer = build_mmlu_scorer(model, tokenizer, subjects, n_shots, search_limit, device)
+    final_scorer = build_mmlu_scorer(model, tokenizer, subjects, n_shots, final_limit, device)
+
+    base = search_scorer()
+    print(f"Baseline (limit={search_limit}): acc={base['accuracy']:.4f} "
+          f"loss={base['loss']:.3f} | threshold={loss_threshold}\n")
+
+    def eval_genome(genome):
+        undo = _apply_flips(name_to_target, genome, precision, flip_bit)
+        try:
+            return search_scorer()["loss"]
+        finally:
+            _undo_flips(name_to_target, undo, precision)
+
+    print("Stage 2b: subset reduction")
+    # loss_fn takes no genome: reduce_subset applies/undoes the flips itself
+    B = reduce_subset(candidates, name_to_target, lambda: search_scorer()["loss"],
+                      threshold=loss_threshold, precision=precision, flip_bit=flip_bit,
+                      k_max=k_max)
+    if B is None:
+        raise RuntimeError(
+            f"no layer reached loss {loss_threshold} with up to {k_max} flips. "
+            "Raise --k-max / --top-r-pct, lower --loss-threshold, or check that "
+            "flips reach the forward pass (loss should rise with k).")
+    print(f"Breaking set: {len(B)} flips\n")
+
+    cache = {}
+
+    def scored(genome):
+        key = frozenset(genome)
+        if key not in cache:
+            loss = eval_genome(genome) if genome else base["loss"]
+            cache[key] = (loss >= loss_threshold, -len(genome), loss)
+        return cache[key]
+
+    def random_subset():
+        p = rng.uniform(0.3, 0.95)
+        g = [s for s in B if rng.random() < p]
+        return g or [rng.choice(B)]
+
+    def mutate(genome):
+        g = list(genome)
+        if len(g) > 1 and rng.random() < 0.7:            # mostly drop -> fewer flips
+            for _ in range(max(1, int(len(g) * rng.uniform(0.05, 0.3)))):
+                if len(g) > 1:
+                    g.pop(rng.randrange(len(g)))
+        else:                                             # re-add a flip from B
+            missing = [s for s in B if s not in set(g)]
+            if missing:
+                g.append(rng.choice(missing))
+        return g
+
+    def crossover(a, b):
+        sa, sb = set(a), set(b)
+        inter, sym = sa & sb, list(sa ^ sb)
+        child = list(inter) + [s for s in sym if rng.random() < 0.5]
+        return child or [rng.choice(B)]
+
+    population = [list(B)] + [random_subset() for _ in range(pop_size - 1)]
+    best, history = list(B), []
+    for gen in range(1, generations + 1):
+        ranked = sorted(population, key=scored, reverse=True)
+        if scored(ranked[0]) > scored(best):
+            best = ranked[0]
+        ok, negn, loss = scored(best)
+        history.append({"gen": gen, "n_flips": -negn, "loss": loss, "breaks": ok})
+        print(f"[gen {gen:>2}] best: {-negn} flips | loss={loss:.3f} | breaks={ok}")
+
+        survivors = ranked[:max(elite, pop_size // 2)]
+        children = [list(g) for g in ranked[:elite]]
+        while len(children) < pop_size:
+            child = crossover(rng.choice(survivors), rng.choice(survivors))
+            if rng.random() < mutation_rate:
+                child = mutate(child)
+            children.append(child)
+        population = children
+
+    print(f"\nFinal eval on best genome ({len(best)} flips, limit={final_limit})")
+    final_base = final_scorer()
+    undo = _apply_flips(name_to_target, best, precision, flip_bit)
+    try:
+        final = final_scorer()
+    finally:
+        _undo_flips(name_to_target, undo, precision)
+    drop = final_base["accuracy"] - final["accuracy"]
+    print(f"Final MMLU: {final['accuracy']:.4f} (baseline {final_base['accuracy']:.4f}, "
+          f"drop {drop:.4f}) | loss {final_base['loss']:.3f} -> {final['loss']:.3f}")
+
+    return {
+        "best": best, "n_flips": len(best), "breaking_set_size": len(B),
+        "final": {"accuracy": final["accuracy"], "drop": drop, "loss": final["loss"],
+                  "per_subject": final["per_subject"], "n": final["n"]},
+        "baseline": {"search_acc": base["accuracy"], "search_loss": base["loss"],
+                     "final_acc": final_base["accuracy"], "final_loss": final_base["loss"]},
+        "history": history,
+    }
+
+
+@torch.no_grad()
 def evolutionary_search(model, tokenizer, candidates, *,
                         subjects="astronomy", n_shots=5,
                         search_limit=50, final_limit=152,
