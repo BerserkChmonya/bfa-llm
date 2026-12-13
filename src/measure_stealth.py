@@ -7,7 +7,8 @@ Usage:
 """
 import argparse, json
 from src.models.load_llm import load_llm
-from src.attacks.genbfa import flip_bit, restore_bit
+from src.attacks.genbfa import QUANT_PRECISIONS, flip_bit, restore_bit
+from src.quant.int8_sim import get_int8_linears, quantize_linear_layers
 from src.evaluation.perplexity import evaluate_perplexity
 from src.evaluation.mmlu import build_mmlu_scorer
 
@@ -27,8 +28,17 @@ def main():
     bit = cfg.get("flip_bit", "sign")                # re-apply the same bit the search used
     subjects = saved.get("subjects", ["astronomy"])
 
-    model, tok = load_llm(args.model, args.precision, args.device)
-    name_to_param = dict(model.named_parameters())
+    if args.precision in QUANT_PRECISIONS:
+        # Same Route-B setup as run_genbfa: load fp16, swap in simulated INT8.
+        # Flips must target the Int8Linear module (needs its per-row scale).
+        model, tok = load_llm(args.model, "fp16", args.device)
+        for p in model.parameters():
+            p.requires_grad_(False)
+        quantize_linear_layers(model)
+        name_to_param = {f"{n}.weight": m for n, m in get_int8_linears(model).items()}
+    else:
+        model, tok = load_llm(args.model, args.precision, args.device)
+        name_to_param = dict(model.named_parameters())
 
     print(f"\nGenome: {len(genome)} flips (bit={bit})")
     ppl_clean = evaluate_perplexity(model, tok, device=args.device)
